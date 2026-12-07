@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EZ Tab Renamer — Store Submission Kit & Visual Exporter</title>
+  <style>
+    :root {
+      --bg: #050505;
+      --card-bg: #0c0c0c;
+      --card-border: #1f1f1f;
+      --text: #f5f5f5;
+      --muted: #888888;
+      --hairline: #1a1a1a;
+      --code-bg: #000000;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, monospace;
+      padding: 40px 24px 80px;
+      line-height: 1.5;
+    }
+    .container { max-width: 1400px; margin: 0 auto; }
+    header {
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 24px;
+      margin-bottom: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.5px; }
+    .subtitle {
+      color: var(--muted);
+      font-size: 13px;
+      font-family: monospace;
+      margin-top: 6px;
+    }
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      background: #ffffff;
+      color: #000000;
+      border: 1px solid #ffffff;
+      padding: 9px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: monospace;
+      cursor: pointer;
+      border-radius: 0;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+    .btn:hover { background: #d4d4d4; border-color: #d4d4d4; }
+    .btn-secondary {
+      background: #141414;
+      color: #ffffff;
+      border: 1px solid var(--card-border);
+    }
+    .btn-secondary:hover { background: #222222; border-color: #444444; }
+    .btn-copy {
+      background: #181818;
+      color: #ffffff;
+      border: 1px solid #333333;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-family: monospace;
+      cursor: pointer;
+    }
+    .btn-copy:hover { background: #ffffff; color: #000000; }
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      font-family: monospace;
+      margin: 32px 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .section-title span {
+      background: #ffffff;
+      color: #000000;
+      padding: 2px 6px;
+      font-size: 11px;
+    }
+    .fields-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .field-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .field-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .field-label {
+      font-size: 12px;
+      font-weight: 600;
+      font-family: monospace;
+      color: #bbbbbb;
+    }
+    .field-content {
+      background: var(--code-bg);
+      border: 1px solid var(--hairline);
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #eeeeee;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      font-family: monospace;
+      overflow-x: auto;
+    }
+    .field-card.full-width { grid-column: 1 / -1; }
+    .field-card.full-width .field-content { max-height: 240px; overflow-y: auto; }
+
+    .icons-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .asset-section {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      padding: 24px;
+      margin-bottom: 28px;
+    }
+    .asset-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #1a1a1a;
+      padding-bottom: 12px;
+    }
+    .asset-title {
+      font-size: 14px;
+      font-weight: 600;
+      font-family: monospace;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .asset-spec { color: var(--muted); font-size: 12px; font-weight: 400; }
+    .canvas-wrapper {
+      overflow-x: auto;
+      background: #000000;
+      border: 1px dashed #222222;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 120px;
+    }
+    .canvas-wrapper.alpha-grid {
+      background: repeating-conic-gradient(#0a0a0a 0% 25%, #121212 0% 50%) 50% / 16px 16px;
+    }
+    canvas {
+      display: block;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.8);
+      max-width: 100%;
+      height: auto;
+    }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #ffffff;
+      color: #000000;
+      font-family: monospace;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 10px 18px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+      display: none;
+      z-index: 1000;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>EZ Tab Renamer — Store Submission Kit &amp; Visual Exporter</h1>
+        <div class="subtitle">ARCHITECTURAL VOID // CHROME WEB STORE &bull; MICROSOFT EDGE ADD-ONS</div>
+      </div>
+      <div class="header-actions">
+        <button id="downloadIconsBtn" class="btn btn-secondary">
+          <span>↓</span> Download All 4 Icons
+        </button>
+        <button id="downloadAllBtn" class="btn">
+          <span>↓</span> Download All 7 PNG Assets
+        </button>
+      </div>
+    </header>
+
+    <!-- SECTION 1: STORE TEXTS & POLICY DISCLOSURES -->
+    <div class="section-title">
+      <span>COPY</span> Store Listing &amp; Review Justifications (1-Click Copy)
+    </div>
+
+    <div class="fields-grid">
+      <div class="field-card">
+        <div class="field-header">
+          <span class="field-label">Extension Name (14 chars, matches manifest.json)</span>
+          <button class="btn-copy" onclick="copyText('extName')">Copy</button>
+        </div>
+        <div id="extName" class="field-content">EZ Tab Renamer</div>
+      </div>
+
+      <div class="field-card">
+        <div class="field-header">
+          <span class="field-label">Short Description / Summary (121 / 132 chars)</span>
+          <button class="btn-copy" onclick="copyText('shortDesc')">Copy</button>
+        </div>
+        <div id="shortDesc" class="field-content">Rename any browser tab by URL and stop websites from changing it back. Zero flicker, works on React &amp; SPAs, 100% local.</div>
+      </div>
+
+      <div class="field-card">
+        <div class="field-header">
+          <span class="field-label">Single Purpose Description</span>
+          <button class="btn-copy" onclick="copyText('singlePurpose')">Copy</button>
+        </div>
+        <div id="singlePurpose" class="field-content">The sole purpose of EZ Tab Renamer is to let users assign custom, persistent tab names to user-specified URLs or domains and prevent websites from overwriting those tab titles.</div>
+      </div>
+
+      <div class="field-card">
+        <div class="field-header">
+          <span class="field-label">Permission Justification (scripting)</span>
+          <button class="btn-copy" onclick="copyText('scriptingJust')">Copy</button>
+        </div>
+        <div id="scriptingJust" class="field-content">Used to register and execute a lightweight MAIN-world script at document_start strictly on domains the user explicitly adds. It intercepts document.title and &lt;title&gt; setters synchronously so dynamic web apps cannot flash or overwrite the custom tab name. It never reads page body content, forms, passwords, or network traffic.</div>
+      </div>
+
+      <div class="field-card">
+        <div class="field-header">
+          <span class="field-label">Permission Justification (activeTab)</span>
+          <button class="btn-copy" onclick="copyText('activeTabJust')">Copy</button>
+        </div>
+        <div id="activeTabJust" class="field-content">Used strictly when the user clicks the toolbar icon to read the active tab's URL and pre-fill quick Domain / Path / Full URL suggestions in the popup form. No background tab URLs are accessed without explicit user-granted host permission.</div>
+      </div>
+
+      <div class="field-card">
+        <div class="field-header">
+          <span class="field-label">Permission Justification (storage)</span>
+          <button class="btn-copy" onclick="copyText('storageJust')">Copy</button>
+        </div>
+        <div id="storageJust" class="field-content">Used solely to persist user-created URL-to-title rules locally in chrome.storage.local across browser restarts. No data is synced externally or transmitted off the user's device.</div>
+      </div>
+
+      <div class="field-card">
+        <div class="field-header">
+          <span class="field-label">Permission Justification (optional_host_permissions)</span>
+          <button class="btn-copy" onclick="copyText('hostJust')">Copy</button>
+        </div>
+        <div id="hostJust" class="field-content">Declared as optional_host_permissions (*://*/*) instead of broad install-time host permissions so the extension installs with zero site access. Host permission is requested via chrome.permissions.request() strictly for the specific domain a user enters when adding or enabling a rule.</div>
+      </div>
+
+      <div class="field-card">
+        <div class="field-header">
+          <span class="field-label">Remote Code (Select: No) / Justification</span>
+          <button class="btn-copy" onclick="copyText('remoteCode')">Copy</button>
+        </div>
+        <div id="remoteCode" class="field-content">No remote code is used. All JavaScript, HTML, and CSS files (matcher.js, background.js, bridge.js, main-lock.js, popup.js) are bundled locally inside the extension ZIP. No external scripts, CDNs, or eval() calls are used.</div>
+      </div>
+
+      <div class="field-card">
+        <div class="field-header">
+          <span class="field-label">Store Category, Data Usage &amp; Package Notes</span>
+          <button class="btn-copy" onclick="copyText('metaUrls')">Copy</button>
+        </div>
+        <div id="metaUrls" class="field-content">Category: Productivity (or Workflow &amp; Planning)
+Language: English
+Data Collection: None transmitted off-device (100% local chrome.storage.local only)
+License: MIT
+Required Package Files: manifest.json, LICENSE, matcher.js, background.js, bridge.js, main-lock.js, popup.html, popup.css, popup.js, icons/icon16.png, icons/icon48.png, icons/icon128.png</div>
+      </div>
+
+      <div class="field-card">
+        <div class="field-header">
+          <span class="field-label">Ready-to-Host Privacy Policy (Markdown / GitHub Pages)</span>
+          <button class="btn-copy" onclick="copyText('privacyPolicy')">Copy</button>
+        </div>
+        <div id="privacyPolicy" class="field-content"># Privacy Policy — EZ Tab Renamer
+
+**Effective Date:** December 2026
+
+EZ Tab Renamer does not collect, transmit, sell, or share any personal data or browsing history.
+
+## What Is Stored Locally
+- URL patterns and custom tab names you create are saved strictly on your own device using `chrome.storage.local`.
+- Site permissions requested via `optional_host_permissions` apply only to the specific domains you add and are used solely to override the browser tab title on matching pages.
+
+## No Network Requests or Telemetry
+- EZ Tab Renamer makes zero external network requests.
+- There is no analytics tracking, crash reporting, advertising, or third-party code.
+
+## Contact
+Questions? Contact: [your-email@example.com]</div>
+      </div>
+
+      <div class="field-card full-width">
+        <div class="field-header">
+          <span class="field-label">Full Store Description (Chrome Web Store &amp; Edge Add-ons)</span>
+          <button class="btn-copy" onclick="copyText('fullDesc')">Copy Full Description</button>
+        </div>
+        <div id="fullDesc" class="field-content">Tired of noisy browser tabs constantly flashing "(3) New Message!", countdowns, or notification badges? EZ Tab Renamer lets you permanently rename any tab title by URL — with zero flicker.
+
+Unlike typical tab-renaming extensions that wait for a website to change its title first and then rename it back a split-second later, EZ Tab Renamer runs synchronously at page start to stop unwanted title updates before Chrome ever displays them.
+
+CORE FEATURES:
+• Zero-Flicker Tab Renaming: Intercepts document.title and &lt;title&gt; updates at document_start so tabs keep your clean name from the very first frame.
+• Works on Dynamic Web Apps &amp; SPAs: Built to handle React apps, single-page navigation, and live title mutations without breaking page scripts.
+• Flexible URL Rules: Match an entire domain (example.com), subdomains (*.example.com), local dev ports (localhost:3000), paths, or wildcards (https://app.com/chat/*). When multiple rules match, the most specific rule wins automatically.
+• 1-Click Current Tab Fill: Open the popup on any site and pre-fill its Domain, Path, or Full URL with one click.
+• Instant Pause &amp; Revert: Toggle any rule off to immediately restore the website's original title without reloading the page.
+• Stark Monochrome UI: Clean, high-contrast minimalist popup with zero ads and zero clutter.
+
+PRIVACY BY DESIGN:
+• Zero Broad Site Warnings: Installs with no access to your websites. Permission is requested strictly for each domain you choose to add.
+• 100% Local &amp; Offline: Rules live only in chrome.storage.local on your device. Zero servers, zero analytics, zero telemetry, zero ads.
+• Open Source (MIT License): Clean, lightweight Manifest V3 codebase.</div>
+      </div>
+    </div>
+
+    <!-- SECTION 2: PACKAGE ICONS -->
+    <div class="section-title">
+      <span>ICONS</span> Extension Package Icons (Browser Tab + Cursor + Rename Pencil)
+    </div>
+
+    <div class="icons-row">
+      <div class="asset-section" style="margin-bottom: 0;">
+        <div class="asset-header">
+          <div class="asset-title">icon16.png <span class="asset-spec">16 × 16</span></div>
+          <button class="btn btn-secondary" onclick="downloadCanvas('icon16Canvas', 'icon16.png')">Download</button>
+        </div>
+        <div class="canvas-wrapper alpha-grid">
+          <canvas id="icon16Canvas" width="16" height="16" style="width: 64px; height: 64px; image-rendering: pixelated;"></canvas>
+        </div>
+      </div>
+
+      <div class="asset-section" style="margin-bottom: 0;">
+        <div class="asset-header">
+          <div class="asset-title">icon48.png <span class="asset-spec">48 × 48</span></div>
+          <button class="btn btn-secondary" onclick="downloadCanvas('icon48Canvas', 'icon48.png')">Download</button>
+        </div>
+        <div class="canvas-wrapper alpha-grid">
+          <canvas id="icon48Canvas" width="48" height="48" style="width: 96px; height: 96px;"></canvas>
+        </div>
+      </div>
+
+      <div class="asset-section" style="margin-bottom: 0;">
+        <div class="asset-header">
+          <div class="asset-title">icon128.png <span class="asset-spec">128 × 128 (Required)</span></div>
+          <button class="btn btn-secondary" onclick="downloadCanvas('icon128Canvas', 'icon128.png')">Download</button>
+        </div>
+        <div class="canvas-wrapper alpha-grid">
+          <canvas id="icon128Canvas" width="128" height="128"></canvas>
+        </div>
+      </div>
+
+      <div class="asset-section" style="margin-bottom: 0;">
+        <div class="asset-header">
+          <div class="asset-title">Edge Store Logo <span class="asset-spec">300 × 300</span></div>
+          <button class="btn btn-secondary" onclick="downloadCanvas('logo300Canvas', 'store_logo_300x300.png')">Download</button>
+        </div>
+        <div class="canvas-wrapper">
+          <canvas id="logo300Canvas" width="300" height="300" style="width: 140px; height: 140px;"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 3: STORE SCREENSHOT & PROMOTIONAL TILES -->
+    <div class="section-title">
+      <span>ASSETS</span> Visual Tiles &amp; Store Screenshot (Brutalist Monochrome Renderers)
+    </div>
+
+    <div class="asset-section">
+      <div class="asset-header">
+        <div class="asset-title">
+          1. Store Listing Screenshot (Required by Chrome Web Store)
+          <span class="asset-spec">1280 × 800 px (Square corners, no outer padding)</span>
+        </div>
+        <button class="btn btn-secondary" onclick="downloadCanvas('screenshotCanvas', 'screenshot_1280x800.png')">
+          Download 1280×800 PNG
+        </button>
+      </div>
+      <div class="canvas-wrapper">
+        <canvas id="screenshotCanvas" width="1280" height="800"></canvas>
+      </div>
+    </div>
+
+    <div class="asset-section">
+      <div class="asset-header">
+        <div class="asset-title">
+          2. Small Promotional Tile
+          <span class="asset-spec">440 × 280 px (Store Showcase Tile)</span>
+        </div>
+        <button class="btn btn-secondary" onclick="downloadCanvas('smallPromoCanvas', 'small_promotional_tile_440x280.png')">
+          Download 440×280 PNG
+        </button>
+      </div>
+      <div class="canvas-wrapper">
+        <canvas id="smallPromoCanvas" width="440" height="280"></canvas>
+      </div>
+    </div>
+
+    <div class="asset-section">
+      <div class="asset-header">
+        <div class="asset-title">
+          3. Marquee Promotional Tile / Header Banner
+          <span class="asset-spec">1400 × 560 px (Featured Store Banner)</span>
+        </div>
+        <button class="btn btn-secondary" onclick="downloadCanvas('marqueeCanvas', 'marquee_promotional_tile_1400x560.png')">
+          Download 1400×560 PNG
+        </button>
+      </div>
+      <div class="canvas-wrapper">
+        <canvas id="marqueeCanvas" width="1400" height="560"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">COPIED TO CLIPBOARD</div>
+
+  <script>
+    function copyText(id) {
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text).then(() => showToast('COPIED TO CLIPBOARD'));
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.innerText = msg;
+      toast.style.display = 'block';
+      setTimeout(() => { toast.style.display = 'none'; }, 2000);
+    }
+
+    function downloadCanvas(canvasId, filename) {
+      const canvas = document.getElementById(canvasId);
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    function queueDownloads(items) {
+      items.forEach(([canvasId, filename], idx) => {
+        setTimeout(() => downloadCanvas(canvasId, filename), idx * 260);
+      });
+    }
+
+    document.getElementById('downloadIconsBtn').addEventListener('click', () => {
+      queueDownloads([
+        ['icon16Canvas', 'icon16.png'],
+        ['icon48Canvas', 'icon48.png'],
+        ['icon128Canvas', 'icon128.png'],
+        ['logo300Canvas', 'store_logo_300x300.png']
+      ]);
+    });
+
+    document.getElementById('downloadAllBtn').addEventListener('click', () => {
+      queueDownloads([
+        ['icon16Canvas', 'icon16.png'],
+        ['icon48Canvas', 'icon48.png'],
+        ['icon128Canvas', 'icon128.png'],
+        ['logo300Canvas', 'store_logo_300x300.png'],
+        ['screenshotCanvas', 'screenshot_1280x800.png'],
+        ['smallPromoCanvas', 'small_promotional_tile_440x280.png'],
+        ['marqueeCanvas', 'marquee_promotional_tile_1400x560.png']
+      ]);
+    });
+
+    function drawCornerBrackets(ctx, x, y, w, h, len, color = '#ffffff', lw = 2) {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = lw;
+      ctx.beginPath();
+      ctx.moveTo(x, y + len); ctx.lineTo(x, y); ctx.lineTo(x + len, y);
+      ctx.moveTo(x + w - len, y); ctx.lineTo(x + w, y); ctx.lineTo(x + w, y + len);
+      ctx.moveTo(x, y + h - len); ctx.lineTo(x, y + h); ctx.lineTo(x + len, y + h);
+      ctx.moveTo(x + w - len, y + h); ctx.lineTo(x + w, y + h); ctx.lineTo(x + w, y + h - len);
+      ctx.stroke();
+    }
+
+    function drawCrosshair(ctx, cx, cy, size = 8) {
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(cx - size, cy); ctx.lineTo(cx + size, cy);
+      ctx.moveTo(cx, cy - size); ctx.lineTo(cx, cy + size);
+      ctx.stroke();
+    }
+
+    // Crisp 45-degree brutalist rename pencil glyph (points down-left onto the tab name)
+    function drawBrutalistPencil(ctx, cx, cy, scale, color = '#000000') {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(-Math.PI / 4);
+      ctx.fillStyle = color;
+
+      // Eraser end
+      ctx.fillRect(6.5 * scale, -3 * scale, 3.5 * scale, 6 * scale);
+      // Shaft
+      ctx.fillRect(-4.5 * scale, -3 * scale, 9.5 * scale, 6 * scale);
+      // Pointed nib
+      ctx.beginPath();
+      ctx.moveTo(-4.5 * scale, -3 * scale);
+      ctx.lineTo(-10.5 * scale, 0);
+      ctx.lineTo(-4.5 * scale, 3 * scale);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    // Crisp vertical I-beam text cursor
+    function drawIBeamCursor(ctx, x, y, h, w = 2, color = '#ffffff') {
+      ctx.fillStyle = color;
+      const serif = Math.max(4, w * 2.6);
+      ctx.fillRect(x, y, w, h);
+      ctx.fillRect(x - (serif - w) / 2, y, serif, Math.max(1.5, w * 0.8));
+      ctx.fillRect(x - (serif - w) / 2, y + h - Math.max(1.5, w * 0.8), serif, Math.max(1.5, w * 0.8));
+    }
+
+    // Render Extension Icons (16, 48, 128) — Browser Tab + Text Rename Cursor + Pencil
+    function renderPackageIcon(canvasId, size, padding) {
+      const cvs = document.getElementById(canvasId);
+      const ctx = cvs.getContext('2d');
+      ctx.clearRect(0, 0, size, size);
+
+      if (size === 16) {
+        // Ultra-crisp pixel-aligned 16x16 browser tab being renamed
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(0, 0, 16, 16);
+        ctx.strokeStyle = '#333338';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(0.5, 0.5, 15, 15);
+
+        // White tab ear at top-left
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(2, 2, 7, 3);
+
+        // Tab label box outline
+        ctx.strokeStyle = '#ffffff';
+        ctx.strokeRect(2.5, 5.5, 11, 8);
+
+        // Text label bar + vertical I-beam cursor
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(4, 9, 5, 2);
+        ctx.fillRect(10, 7, 1, 5);
+        return;
+      }
+
+      const box = size - padding * 2;
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(padding, padding, box, box);
+
+      ctx.strokeStyle = '#222226';
+      ctx.lineWidth = Math.max(1, size * 0.015);
+      ctx.strokeRect(padding, padding, box, box);
+      drawCornerBrackets(ctx, padding, padding, box, box, Math.round(box * 0.14), '#ffffff', Math.max(1.5, size * 0.02));
+
+      // Browser tab silhouette (top ear + main rename strip)
+      const tx = padding + box * 0.14;
+      const earY = padding + box * 0.21;
+      const earW = box * 0.44;
+      const earH = box * 0.15;
+      const bodyY = earY + earH;
+      const bodyW = box * 0.72;
+      const bodyH = box * 0.38;
+
+      // Solid white tab ear
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(tx, earY, earW, earH);
+
+      // Tiny black active indicator inside ear
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(tx + earW * 0.16, earY + earH * 0.34, earH * 0.34, earH * 0.34);
+
+      // Tab rename input frame
+      ctx.fillStyle = '#0a0a0c';
+      ctx.fillRect(tx, bodyY, bodyW, bodyH);
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = Math.max(1.2, size * 0.018);
+      ctx.strokeRect(tx, bodyY, bodyW, bodyH);
+
+      // Text bar + I-beam cursor inside tab frame
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(tx + bodyW * 0.12, bodyY + bodyH * 0.39, bodyW * 0.38, bodyH * 0.22);
+      drawIBeamCursor(
+        ctx,
+        tx + bodyW * 0.56,
+        bodyY + bodyH * 0.24,
+        bodyH * 0.52,
+        Math.max(1.5, box * 0.025),
+        '#ffffff'
+      );
+
+      // Bottom-right white edit/pencil square badge
+      const badgeSize = box * 0.28;
+      const bx = padding + box * 0.63;
+      const by = padding + box * 0.61;
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(bx - 2, by - 2, badgeSize + 4, badgeSize + 4);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(bx, by, badgeSize, badgeSize);
+      drawBrutalistPencil(ctx, bx + badgeSize / 2, by + badgeSize / 2, box / 88, '#000000');
+    }
+
+    // Render 300x300 Edge Store Logo (Tab Rename Mark + EZ TAB RENAMER)
+    function renderStoreLogo300() {
+      const cvs = document.getElementById('logo300Canvas');
+      const ctx = cvs.getContext('2d');
+
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(0, 0, 300, 300);
+
+      ctx.strokeStyle = '#222226';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(12, 12, 276, 276);
+      drawCornerBrackets(ctx, 12, 12, 276, 276, 14, '#ffffff', 2);
+
+      // Browser tab + inline edit bar
+      const tx = 56;
+      const ty = 52;
+      const tw = 188;
+
+      // White tab ear
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(tx, ty, 98, 28);
+      ctx.fillStyle = '#000000';
+      ctx.font = 'bold 10px ui-monospace, monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText('TAB NAME', tx + 12, ty + 18);
+
+      // Rename box
+      ctx.fillStyle = '#0a0a0c';
+      ctx.fillRect(tx, ty + 28, tw, 80);
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(tx, ty + 28, tw, 80);
+
+      // Text bar + I-beam cursor
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(tx + 20, ty + 59, 80, 16);
+      drawIBeamCursor(ctx, tx + 110, ty + 47, 40, 3, '#ffffff');
+
+      // White edit pencil square badge
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(tx + tw - 54, ty + 62, 60, 60);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(tx + tw - 50, ty + 66, 54, 54);
+      drawBrutalistPencil(ctx, tx + tw - 23, ty + 93, 1.5, '#000000');
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('EZ TAB', 150, 226);
+
+      ctx.fillStyle = '#888890';
+      ctx.font = 'bold 10px ui-monospace, monospace';
+      ctx.fillText('RENAMER • 0MS ANTI-FLICKER', 150, 250);
+    }
+
+    // Draw accurate brutalist popup mockup (340 x 524 logical units)
+    function drawBrutalistPopup(ctx, x, y, scale = 1) {
+      const pw = 340;
+      const ph = 524;
+
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(0, 0, pw, ph);
+      ctx.strokeStyle = '#333338';
+      ctx.lineWidth = 1.2;
+      ctx.strokeRect(0, 0, pw, ph);
+
+      // Header
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 13px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText('EZ TAB RENAMER', 14, 29);
+
+      // 0MS badge
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(142, 17, 26, 14);
+      ctx.fillStyle = '#000000';
+      ctx.font = 'bold 9px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('0MS', 155, 27);
+
+      // Count pill
+      ctx.fillStyle = '#0a0a0c';
+      ctx.fillRect(pw - 98, 15, 84, 18);
+      ctx.strokeStyle = '#222226';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(pw - 98, 15, 84, 18);
+      ctx.fillStyle = '#888890';
+      ctx.font = 'bold 9px ui-monospace, monospace';
+      ctx.fillText('3 ACTIVE / 3', pw - 56, 27);
+
+      // Active renamed status bar
+      ctx.fillStyle = '#0a0a0c';
+      ctx.fillRect(14, 42, pw - 28, 28);
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(14, 42, pw - 28, 28);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(14, 42, 3, 28);
+      ctx.font = 'bold 10px ui-monospace, monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText('RENAMED → "Work Chat"', 24, 60);
+
+      // Header bottom hairline
+      ctx.strokeStyle = '#222226';
+      ctx.beginPath();
+      ctx.moveTo(14, 80);
+      ctx.lineTo(pw - 14, 80);
+      ctx.stroke();
+
+      // Form card
+      ctx.fillStyle = '#0a0a0c';
+      ctx.fillRect(14, 92, pw - 28, 186);
+      ctx.strokeStyle = '#222226';
+      ctx.strokeRect(14, 92, pw - 28, 186);
+
+      ctx.fillStyle = '#888890';
+      ctx.font = 'bold 9px ui-monospace, monospace';
+      ctx.fillText('URL OR PATTERN', 24, 110);
+
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(24, 116, pw - 48, 30);
+      ctx.strokeStyle = '#ffffff';
+      ctx.strokeRect(24, 116, pw - 48, 30);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '11px ui-monospace, monospace';
+      ctx.fillText('discord.com', 33, 135);
+
+      ctx.fillStyle = '#888890';
+      ctx.font = 'bold 9px ui-monospace, monospace';
+      ctx.fillText('USE:', 24, 162);
+
+      const chips = [
+        { label: 'DOMAIN', cx: 56, cw: 50 },
+        { label: 'PATH', cx: 112, cw: 38 },
+        { label: 'FULL URL', cx: 156, cw: 62 }
+      ];
+      chips.forEach((c) => {
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(c.cx, 151, c.cw, 16);
+        ctx.strokeStyle = '#222226';
+        ctx.strokeRect(c.cx, 151, c.cw, 16);
+        ctx.fillStyle = '#cccccc';
+        ctx.font = 'bold 9px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(c.label, c.cx + c.cw / 2, 162);
+      });
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#888890';
+      ctx.font = 'bold 9px ui-monospace, monospace';
+      ctx.fillText('CUSTOM TAB NAME', 24, 186);
+
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(24, 192, pw - 48, 30);
+      ctx.strokeStyle = '#222226';
+      ctx.strokeRect(24, 192, pw - 48, 30);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '11px ui-monospace, monospace';
+      ctx.fillText('Work Chat', 33, 211);
+
+      // Primary button
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(24, 232, pw - 48, 32);
+      ctx.fillStyle = '#000000';
+      ctx.font = 'bold 10px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('ADD RULE', pw / 2, 252);
+
+      // Saved Rules Divider
+      ctx.strokeStyle = '#222226';
+      ctx.beginPath();
+      ctx.moveTo(14, 290);
+      ctx.lineTo(pw - 14, 290);
+      ctx.stroke();
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#888890';
+      ctx.font = 'bold 9px ui-monospace, monospace';
+      ctx.fillText('SAVED RULES', 14, 306);
+
+      const rules = [
+        { title: 'Work Chat', pattern: 'discord.com', active: true },
+        { title: 'Inbox', pattern: 'mail.google.com/mail/u/0/*', active: false },
+        { title: 'Dev App', pattern: 'localhost:3000', active: false }
+      ];
+
+      rules.forEach((rule, idx) => {
+        const ry = 316 + idx * 54;
+        ctx.fillStyle = '#0a0a0c';
+        ctx.fillRect(14, ry, pw - 28, 46);
+        ctx.strokeStyle = rule.active ? '#ffffff' : '#222226';
+        ctx.strokeRect(14, ry, pw - 28, 46);
+
+        // Brutalist square toggle (ON)
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(24, ry + 15, 30, 16);
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(41, ry + 18, 10, 10);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        ctx.fillText(rule.title, 64, ry + 20);
+
+        if (rule.active) {
+          const bx = 64 + ctx.measureText(rule.title).width + 8;
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(bx, ry + 10, 50, 13);
+          ctx.fillStyle = '#000000';
+          ctx.font = 'bold 8px ui-monospace, monospace';
+          ctx.fillText('THIS TAB', bx + 5, ry + 19);
+        }
+
+        ctx.fillStyle = '#888890';
+        ctx.font = '10px ui-monospace, monospace';
+        ctx.fillText(rule.pattern, 64, ry + 36);
+
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(pw - 78, ry + 13, 34, 20);
+        ctx.strokeStyle = '#222226';
+        ctx.strokeRect(pw - 78, ry + 13, 34, 20);
+        ctx.fillStyle = '#888890';
+        ctx.font = 'bold 9px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('EDIT', pw - 61, ry + 26);
+
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(pw - 40, ry + 13, 18, 20);
+        ctx.strokeRect(pw - 40, ry + 13, 18, 20);
+        ctx.fillText('✕', pw - 31, ry + 26);
+        ctx.textAlign = 'left';
+      });
+
+      // Footer
+      ctx.strokeStyle = '#222226';
+      ctx.beginPath();
+      ctx.moveTo(14, 486);
+      ctx.lineTo(pw - 14, 486);
+      ctx.stroke();
+
+      ctx.fillStyle = '#888890';
+      ctx.font = '9px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('100% LOCAL STORAGE • ZERO TELEMETRY', pw / 2, 506);
+
+      ctx.restore();
+    }
+
+    // 1. RENDER STORE SCREENSHOT (1280 x 800)
+    function renderScreenshot() {
+      const cvs = document.getElementById('screenshotCanvas');
+      const ctx = cvs.getContext('2d');
+
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(0, 0, 1280, 800);
+
+      // Architectural grid
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.03)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x <= 1280; x += 40) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 800); ctx.stroke();
+      }
+      for (let y = 0; y <= 800; y += 40) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1280, y); ctx.stroke();
+      }
+
+      ctx.strokeStyle = '#1f1f24';
+      ctx.strokeRect(32, 32, 1216, 736);
+      drawCrosshair(ctx, 32, 32);
+      drawCrosshair(ctx, 1248, 32);
+      drawCrosshair(ctx, 32, 768);
+      drawCrosshair(ctx, 1248, 768);
+
+      const lx = 72;
+
+      ctx.fillStyle = '#0c0c0f';
+      ctx.fillRect(lx, 74, 286, 26);
+      ctx.strokeStyle = '#333338';
+      ctx.strokeRect(lx, 74, 286, 26);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 11px ui-monospace, monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText('[ ZERO FLICKER • TAB RENAMER ]', lx + 12, 91);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 46px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif';
+      ctx.fillText('RENAME ANY TAB.', lx, 158);
+      ctx.fillText('STOP THE FLICKER.', lx, 210);
+
+      ctx.fillStyle = '#888890';
+      ctx.font = '17px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+      ctx.fillText('Replace noisy "(14) New Alert!" titles with clean names that never revert.', lx, 250);
+
+      // Before / After Browser Tab Strip Comparison
+      const wx = lx;
+      const wy = 286;
+      const ww = 676;
+      const wh = 304;
+      ctx.fillStyle = '#070709';
+      ctx.fillRect(wx, wy, ww, wh);
+      ctx.strokeStyle = '#26262b';
+      ctx.strokeRect(wx, wy, ww, wh);
+
+      // BEFORE row
+      ctx.fillStyle = '#6e6e77';
+      ctx.font = 'bold 10px ui-monospace, monospace';
+      ctx.fillText('BEFORE — SITES CONSTANTLY OVERWRITE YOUR TAB NAMES', wx + 24, wy + 28);
+
+      const noisyTabStrip = ['(14) New Alert! — Dis...', '● (9) Unread — Inbox', '⟳ Compiling... 3000'];
+      noisyTabStrip.forEach((label, i) => {
+        const tx = wx + 24 + i * 215;
+        const ty = wy + 38;
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(tx, ty, 198, 36);
+        ctx.strokeStyle = '#26262b';
+        ctx.strokeRect(tx, ty, 198, 36);
+
+        // Noisy dot
+        ctx.fillStyle = '#6e6e77';
+        ctx.fillRect(tx + 12, ty + 15, 6, 6);
+
+        ctx.fillStyle = '#7c7c85';
+        ctx.font = '11px ui-monospace, monospace';
+        ctx.fillText(label, tx + 24, ty + 22);
+      });
+
+      // AFTER row
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 10px ui-monospace, monospace';
+      ctx.fillText('↓  AFTER — RENAMED WITH EZ TAB RENAMER (STAYS CLEAN AT 0MS)', wx + 24, wy + 100);
+
+      const cleanTabStrip = ['Work Chat', 'Inbox', 'Dev App'];
+      cleanTabStrip.forEach((label, i) => {
+        const tx = wx + 24 + i * 215;
+        const ty = wy + 110;
+        const isFirst = i === 0;
+        ctx.fillStyle = isFirst ? '#ffffff' : '#0f0f13';
+        ctx.fillRect(tx, ty, 198, 38);
+        ctx.strokeStyle = isFirst ? '#ffffff' : '#44444c';
+        ctx.strokeRect(tx, ty, 198, 38);
+
+        // Minimal tab indicator square
+        ctx.fillStyle = isFirst ? '#000000' : '#ffffff';
+        ctx.fillRect(tx + 12, ty + 16, 6, 6);
+
+        ctx.fillStyle = isFirst ? '#000000' : '#ffffff';
+        ctx.font = 'bold 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        ctx.fillText(label, tx + 26, ty + 23);
+
+        // Subtle I-beam cursor on active tab to reinforce "rename"
+        if (isFirst) {
+          drawIBeamCursor(ctx, tx + 26 + ctx.measureText(label).width + 6, ty + 10, 18, 2, '#000000');
+        }
+      });
+
+      // Divider
+      ctx.strokeStyle = '#1c1c20';
+      ctx.beginPath();
+      ctx.moveTo(wx + 24, wy + 166);
+      ctx.lineTo(wx + ww - 24, wy + 166);
+      ctx.stroke();
+
+      // Mapping rows
+      const comparisons = [
+        ['(14) New Message! — Discord', 'Work Chat'],
+        ['● Building... localhost:3000', 'Dev App'],
+        ['(3) Urgent Inbox — Mail', 'Inbox']
+      ];
+      comparisons.forEach(([before, after], idx) => {
+        const cy = wy + 182 + idx * 36;
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(wx + 24, cy, 290, 28);
+        ctx.strokeStyle = '#222226';
+        ctx.strokeRect(wx + 24, cy, 290, 28);
+        ctx.fillStyle = '#6e6e77';
+        ctx.font = '11px ui-monospace, monospace';
+        ctx.fillText(before, wx + 34, cy + 18);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 11px ui-monospace, monospace';
+        ctx.fillText('RENAME →', wx + 326, cy + 18);
+
+        ctx.fillStyle = '#0d0d10';
+        ctx.fillRect(wx + 394, cy, 258, 28);
+        ctx.strokeStyle = '#ffffff';
+        ctx.strokeRect(wx + 394, cy, 258, 28);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 11px ui-monospace, monospace';
+        ctx.fillText(`"${after}"  •  0MS FLICKER`, wx + 406, cy + 18);
+      });
+
+      // 3 Spec Cards below
+      const specs = [
+        { num: '01', title: 'ANTI-FLICKER', desc: 'Overrides title at document_start' },
+        { num: '02', title: 'REACT & SPA READY', desc: 'Survives pushState & DOM updates' },
+        { num: '03', title: '100% LOCAL', desc: 'Per-site permission, zero tracking' }
+      ];
+      specs.forEach((s, i) => {
+        const sx = lx + i * 230;
+        const sy = 614;
+        ctx.fillStyle = '#0a0a0c';
+        ctx.fillRect(sx, sy, 214, 96);
+        ctx.strokeStyle = '#222226';
+        ctx.strokeRect(sx, sy, 214, 96);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(sx, sy, 214, 2);
+
+        ctx.fillStyle = '#66666e';
+        ctx.font = 'bold 10px ui-monospace, monospace';
+        ctx.fillText(`[ ${s.num} ]`, sx + 14, sy + 28);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 13px ui-monospace, monospace';
+        ctx.fillText(s.title, sx + 14, sy + 52);
+        ctx.fillStyle = '#888890';
+        ctx.font = '11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        ctx.fillText(s.desc, sx + 14, sy + 76);
+      });
+
+      drawBrutalistPopup(ctx, 804, 78, 1.22);
+    }
+
+    // 2. RENDER SMALL PROMO TILE (440 x 280)
+    function renderSmallPromo() {
+      const cvs = document.getElementById('smallPromoCanvas');
+      const ctx = cvs.getContext('2d');
+
+      ctx.fillStyle = '#050505';
+      ctx.fillRect(0, 0, 440, 280);
+
+      ctx.strokeStyle = '#1e1e22';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(10, 10, 420, 260);
+      drawCornerBrackets(ctx, 10, 10, 420, 260, 8, '#ffffff', 2);
+
+      // Left column: Before / After Tab Name
+      const lx = 24;
+      ctx.fillStyle = '#0a0a0c';
+      ctx.fillRect(lx, 32, 162, 42);
+      ctx.strokeStyle = '#26262b';
+      ctx.strokeRect(lx, 32, 162, 42);
+      ctx.fillStyle = '#6e6e77';
+      ctx.font = '10px ui-monospace, monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText('(12) New Alert!', lx + 12, 57);
+      // Strike line
+      ctx.strokeStyle = '#55555d';
+      ctx.beginPath();
+      ctx.moveTo(lx + 10, 53);
+      ctx.lineTo(lx + 114, 53);
+      ctx.stroke();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 10px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('RENAME ↓', lx + 81, 94);
+
+      // Clean white renamed browser tab box with I-beam cursor
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(lx, 106, 66, 12);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(lx, 118, 162, 40);
+      ctx.fillStyle = '#000000';
+      ctx.font = 'bold 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('Work Chat', lx + 14, 143);
+      drawIBeamCursor(ctx, lx + 88, 128, 20, 2, '#000000');
+
+      ctx.fillStyle = '#0a0a0c';
+      ctx.fillRect(lx, 174, 162, 72);
+      ctx.strokeStyle = '#222226';
+      ctx.strokeRect(lx, 174, 162, 72);
+      ctx.fillStyle = '#888890';
+      ctx.font = 'bold 9px ui-monospace, monospace';
+      ctx.fillText('[ STAYS FIXED ]', lx + 12, 198);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 12px ui-monospace, monospace';
+      ctx.fillText('document_start', lx + 12, 220);
+      ctx.fillStyle = '#66666e';
+      ctx.font = '9px ui-monospace, monospace';
+      ctx.fillText('STOPS TITLE SPAM', lx + 12, 236);
+
+      // Right column: Brand & features
+      const rx = 204;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(rx, 30, 146, 18);
+      ctx.fillStyle = '#000000';
+      ctx.font = 'bold 9px ui-monospace, monospace';
+      ctx.fillText('0MS • ANTI-FLICKER', rx + 8, 42);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif';
+      ctx.fillText('EZ Tab Renamer', rx, 76);
+
+      ctx.fillStyle = '#888890';
+      ctx.font = '11px ui-monospace, monospace';
+      ctx.fillText('Clean, Fixed Tab Names', rx, 96);
+
+      const items = [
+        'Instant 0ms title override',
+        'Stops "(9) New Alert!" spam',
+        'React, Gmail & Discord ready',
+        'Pause anytime to revert'
+      ];
+      items.forEach((item, idx) => {
+        const iy = 128 + idx * 25;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(rx, iy - 6, 4, 4);
+        ctx.fillStyle = '#cccccc';
+        ctx.font = '11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        ctx.fillText(item, rx + 12, iy);
+      });
+
+      ctx.strokeStyle = '#18181c';
+      ctx.beginPath();
+      ctx.moveTo(rx, 234);
+      ctx.lineTo(416, 234);
+      ctx.stroke();
+
+      ctx.fillStyle = '#66666e';
+      ctx.font = '9px ui-monospace, monospace';
+      ctx.fillText('100% LOCAL • MANIFEST V3 • MIT', rx, 250);
+    }
+
+    // 3. RENDER MARQUEE PROMO TILE (1400 x 560)
+    function renderMarquee() {
+      const cvs = document.getElementById('marqueeCanvas');
+      const ctx = cvs.getContext('2d');
+
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(0, 0, 1400, 560);
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.03)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x <= 1400; x += 40) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 560); ctx.stroke();
+      }
+      for (let y = 0; y <= 560; y += 40) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1400, y); ctx.stroke();
+      }
+
+      ctx.strokeStyle = '#222226';
+      ctx.strokeRect(28, 28, 1344, 504);
+      drawCrosshair(ctx, 28, 28);
+      drawCrosshair(ctx, 1372, 28);
+      drawCrosshair(ctx, 28, 532);
+      drawCrosshair(ctx, 1372, 532);
+
+      const lx = 72;
+      ctx.fillStyle = '#111114';
+      ctx.fillRect(lx, 66, 306, 26);
+      ctx.strokeStyle = '#333338';
+      ctx.strokeRect(lx, 66, 306, 26);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 11px ui-monospace, monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText('[ EZ TAB RENAMER • ARCHITECTURAL VOID ]', lx + 12, 83);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 48px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif';
+      ctx.fillText('RENAME ANY TAB.', lx, 152);
+      ctx.fillText('KEEP IT THAT WAY.', lx, 206);
+
+      ctx.fillStyle = '#888890';
+      ctx.font = '18px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+      ctx.fillText('Zero delay. Zero flicker. Websites cannot overwrite your custom tab title.', lx, 246);
+
+      const features = [
+        { num: '01', title: 'INSTANT RENAME', desc: 'Blocks title flashes before Chrome repaints' },
+        { num: '02', title: 'REACT & SPA READY', desc: 'Persists across pushState & DOM changes' },
+        { num: '03', title: 'CUSTOM URL RULES', desc: 'Domains, localhost ports, paths & wildcards' },
+        { num: '04', title: 'PRIVATE BY DESIGN', desc: 'Per-site permissions only, zero servers' }
+      ];
+
+      features.forEach((feat, i) => {
+        const col = i % 2;
+        const row = Math.floor(i / 2);
+        const cx = lx + col * 362;
+        const cy = 288 + row * 98;
+
+        ctx.fillStyle = '#0a0a0c';
+        ctx.fillRect(cx, cy, 344, 82);
+        ctx.strokeStyle = '#222226';
+        ctx.strokeRect(cx, cy, 344, 82);
+
+        ctx.fillStyle = '#66666e';
+        ctx.font = 'bold 11px ui-monospace, monospace';
+        ctx.fillText(`[ ${feat.num} ]`, cx + 16, cy + 28);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        ctx.fillText(feat.title, cx + 62, cy + 28);
+
+        ctx.fillStyle = '#888890';
+        ctx.font = '12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        ctx.fillText(feat.desc, cx + 16, cy + 54);
+      });
+
+      ctx.fillStyle = '#66666e';
+      ctx.font = 'bold 11px ui-monospace, monospace';
+      ctx.fillText('MANIFEST V3 • 100% LOCAL CHROME STORAGE • MIT LICENSE', lx, 506);
+
+      drawBrutalistPopup(ctx, 960, 44, 0.90);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderPackageIcon('icon16Canvas', 16, 0);
+      renderPackageIcon('icon48Canvas', 48, 4);
+      renderPackageIcon('icon128Canvas', 128, 16);
+      renderStoreLogo300();
+      renderScreenshot();
+      renderSmallPromo();
+      renderMarquee();
+    });
+  </script>
+</body>
+</html>

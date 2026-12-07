@@ -1,0 +1,21 @@
+{
+  "name": "ez-tab-renamer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zero-flicker Chrome extension to rename and lock tab titles by URL.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "test": "bun test",
+    "lint": "bunx biome lint .",
+    "format": "bunx biome format --write .",
+    "check": "bunx biome check .",
+    "check:fix": "bunx biome check --write .",
+    "ci": "bunx biome ci . && bun test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10"
+  }
+}

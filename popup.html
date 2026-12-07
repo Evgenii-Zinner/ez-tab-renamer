@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EZ Tab Renamer</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="header-top">
+        <div class="brand-wrap">
+          <h1 class="brand">EZ TAB RENAMER</h1>
+          <span class="badge-static">0MS</span>
+        </div>
+        <span id="rule-count" class="count-pill">0 ACTIVE / 0</span>
+      </div>
+      <div id="tab-status" class="status-bar">CHECKING CURRENT TAB...</div>
+    </header>
+
+    <form id="rule-form" class="card form-card">
+      <div class="field">
+        <label for="pattern-input">URL OR PATTERN</label>
+        <input
+          id="pattern-input"
+          type="text"
+          placeholder="discord.com or https://app.com/chat/*"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <div id="quick-fills" class="quick-fills" hidden>
+          <span>USE:</span>
+          <button type="button" class="chip" data-fill="domain">Domain</button>
+          <button type="button" class="chip" data-fill="path">Path</button>
+          <button type="button" class="chip" data-fill="exact">Full URL</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="title-input">LOCKED TAB NAME</label>
+        <input
+          id="title-input"
+          type="text"
+          placeholder="Work Chat"
+          autocomplete="off"
+        />
+      </div>
+
+      <div id="form-error" class="form-error" hidden></div>
+
+      <div class="form-actions">
+        <button id="submit-btn" type="submit" class="btn btn-primary">Add Rule</button>
+        <button id="cancel-btn" type="button" class="btn btn-ghost" hidden>Cancel</button>
+      </div>
+    </form>
+
+    <section class="rules-section">
+      <div class="rules-header">
+        <h2>SAVED RULES</h2>
+      </div>
+      <div id="rules-list" class="rules-list"></div>
+      <div id="empty-state" class="empty-state" hidden>
+        NO RULES SAVED. ADD A URL AND TAB NAME ABOVE.
+      </div>
+    </section>
+
+    <footer class="footer">
+      100% LOCAL STORAGE &bull; ZERO TELEMETRY &bull; NO REMOTE CODE
+    </footer>
+  </div>
+
+  <script src="matcher.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
