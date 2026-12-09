@@ -18,9 +18,26 @@ describe("worker.js", () => {
 
       const html = await res.text();
       expect(html).toContain(expectedSnippet);
-      expect(html).toContain("ez@ezinner.com");
       expect(html).toContain("Evgenii-Zinner/ez-tab-renamer");
+      if (path !== "/") {
+        expect(html).toContain("ez@ezinner.com");
+      }
     }
+  });
+
+  it("links to the published Chrome extension with a simplified responsive homepage", async () => {
+    const res = await worker.fetch(new Request("https://example.com/"));
+    const html = await res.text();
+
+    expect(html).toContain(
+      'href="https://chrome.google.com/webstore/detail/jmbppfodndghpmkeffgoljcngibpodkd"'
+    );
+    expect(html).toContain(">Add to Chrome</a>");
+    expect(html).toContain(">Get it for Chrome</a>");
+    expect(html).toContain("@media (max-width: 640px)");
+    expect(html).not.toContain("#coming-soon");
+    expect(html).not.toContain("MANIFEST V3");
+    expect(html).not.toContain(">0MS</span>");
   });
 
   it("serves favicon.svg, robots.txt, and proper 404/405/HEAD responses", async () => {

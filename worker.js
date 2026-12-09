@@ -6,7 +6,7 @@
 const CONFIG = {
   brand: "EZ Tab Renamer",
   tagline: "Rename any browser tab by URL and stop websites from changing it back.",
-  storeUrl: "#coming-soon", // Replace with your Chrome Web Store listing URL after publishing
+  storeUrl: "https://chrome.google.com/webstore/detail/jmbppfodndghpmkeffgoljcngibpodkd",
   githubUrl: "https://github.com/Evgenii-Zinner/ez-tab-renamer",
   supportEmail: "ez@ezinner.com",
   effectiveDate: "December 8, 2026"
@@ -50,7 +50,6 @@ function renderLayout({ title, description, activePath, body }) {
       --bg: #000000;
       --surface: #0a0a0c;
       --hairline: #222226;
-      --border-strong: #383840;
       --text: #ffffff;
       --muted: #888890;
       --mono: ui-monospace, SFMono-Regular, "Space Mono", Menlo, Consolas, monospace;
@@ -109,16 +108,6 @@ function renderLayout({ title, description, activePath, body }) {
       letter-spacing: 0.1em;
       text-transform: uppercase;
     }
-    .badge {
-      background: #ffffff;
-      color: #000000;
-      font-family: var(--mono);
-      font-size: 9px;
-      font-weight: 700;
-      padding: 2px 6px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
     .nav {
       display: flex;
       gap: 6px;
@@ -148,18 +137,6 @@ function renderLayout({ title, description, activePath, body }) {
       background: var(--bg);
       padding: 36px 32px;
       margin-bottom: 28px;
-    }
-    .eyebrow {
-      display: inline-block;
-      font-family: var(--mono);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      padding: 4px 10px;
-      margin-bottom: 18px;
     }
     h1 {
       font-size: clamp(30px, 5vw, 48px);
@@ -250,48 +227,16 @@ function renderLayout({ title, description, activePath, body }) {
     .tab-pill.noisy { color: #787882; text-decoration: line-through; }
     .tab-pill.clean { border-color: #ffffff; color: #ffffff; font-weight: 700; }
     .arrow { font-family: var(--mono); font-size: 12px; color: var(--muted); }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
-    }
-    .card {
-      border: 1px solid var(--hairline);
-      background: var(--surface);
-      padding: 18px;
-    }
-    .card-num {
-      font-family: var(--mono);
-      font-size: 10px;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-    .card p { font-size: 13px; color: #c8c8d0; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      font-size: 13px;
-    }
-    th, td {
-      text-align: left;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--hairline);
-    }
-    th {
-      font-family: var(--mono);
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      background: #050507;
-    }
     .prose-card {
       border: 1px solid var(--hairline);
       background: var(--surface);
       padding: 24px;
       margin-bottom: 16px;
+    }
+    .effective-date {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 12px;
     }
     .prose-card p, .prose-card li {
       font-size: 14px;
@@ -316,17 +261,58 @@ function renderLayout({ title, description, activePath, body }) {
     .footer-inner {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
+      align-items: flex-start;
+      gap: 28px;
     }
-    .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
-    .footer-links a { color: var(--muted); }
-    .footer-links a:hover { color: #ffffff; text-decoration: underline; }
+    .footer-brand {
+      display: grid;
+      gap: 6px;
+      max-width: 280px;
+      color: var(--text);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+    .footer-brand small {
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px 20px;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      color: var(--muted);
+      padding: 8px 0;
+      text-underline-offset: 4px;
+    }
+    .footer-links a:hover,
+    .footer-links a:focus-visible { color: #ffffff; text-decoration: underline; }
+    a:focus-visible {
+      outline: 2px solid #ffffff;
+      outline-offset: 4px;
+    }
     @media (max-width: 640px) {
+      .wrap { padding: 0 16px; }
+      .topbar-inner { padding: 12px 16px; align-items: flex-start; }
+      .brand { min-height: 36px; }
+      .nav { width: 100%; gap: 6px; }
+      .nav a { flex: 1 1 auto; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; }
+      main { padding: 24px 0 40px; }
       .hero { padding: 24px 18px; }
-      .demo-row { grid-template-columns: 1fr; }
+      .cta-row { display: grid; grid-template-columns: 1fr; }
+      .btn { min-height: 44px; }
+      .demo-box { padding: 14px; }
+      .demo-row { grid-template-columns: 1fr; gap: 6px; }
       .arrow { display: none; }
+      .tab-pill { white-space: normal; overflow-wrap: anywhere; }
+      .prose-card { padding: 18px; }
+      .footer-inner { flex-direction: column; gap: 12px; }
+      .footer-links { justify-content: flex-start; gap: 4px 18px; }
     }
   </style>
 </head>
@@ -335,7 +321,6 @@ function renderLayout({ title, description, activePath, body }) {
     <div class="topbar-inner">
       <a href="/" class="brand">
         <span>${esc(CONFIG.brand)}</span>
-        <span class="badge">0MS</span>
       </a>
       <nav class="nav">
         ${navLink("/", "Overview")}
@@ -351,13 +336,15 @@ function renderLayout({ title, description, activePath, body }) {
 
   <footer class="wrap">
     <div class="footer-inner">
-      <span>${esc(CONFIG.brand.toUpperCase())} &bull; MANIFEST V3 &bull; MIT LICENSE</span>
+      <a class="footer-brand" href="/">
+        ${esc(CONFIG.brand.toUpperCase())}
+        <small>Give every tab a name that stays.</small>
+      </a>
       <div class="footer-links">
-        <a href="/">Overview</a>
-        <a href="/privacy">Privacy Policy</a>
+        <a href="${esc(CONFIG.storeUrl)}" target="_blank" rel="noopener">Get it for Chrome</a>
+        <a href="/privacy">Privacy</a>
         <a href="/support">Support</a>
         <a href="${esc(CONFIG.githubUrl)}" target="_blank" rel="noopener">GitHub</a>
-        <a href="mailto:${esc(CONFIG.supportEmail)}">${esc(CONFIG.supportEmail)}</a>
       </div>
     </div>
   </footer>
@@ -370,25 +357,17 @@ function renderLayout({ title, description, activePath, body }) {
  * @returns {string}
  */
 function renderHomePage() {
-  const storeBtn = CONFIG.storeUrl.startsWith("http")
-    ? `<a class="btn btn-primary" href="${esc(CONFIG.storeUrl)}" target="_blank" rel="noopener">Add to Chrome</a>`
-    : `<a class="btn btn-primary" href="/support#install">Install Guide</a>`;
-
   const body = `
     <section class="hero">
-      <span class="eyebrow">[ MANIFEST V3 &bull; ZERO FLICKER &bull; 100% LOCAL ]</span>
       <h1>Rename Any Tab.<br/>Stop The Flicker.</h1>
-      <p class="lead">${esc(CONFIG.tagline)} Works synchronously at <code>document_start</code> so noisy notification flashes never appear in your tab bar.</p>
+      <p class="lead">${esc(CONFIG.tagline)}</p>
 
       <div class="cta-row">
-        ${storeBtn}
-        <a class="btn" href="${esc(CONFIG.githubUrl)}" target="_blank" rel="noopener">GitHub Source</a>
-        <a class="btn" href="/privacy">Privacy Policy</a>
-        <a class="btn" href="/support">Support &amp; FAQ</a>
+        <a class="btn btn-primary" href="${esc(CONFIG.storeUrl)}" target="_blank" rel="noopener">Add to Chrome</a>
       </div>
 
       <div class="demo-box">
-        <div class="demo-label">BEFORE VS. AFTER — SYNCHRONOUS TITLE OVERRIDE (0MS DELAY)</div>
+        <div class="demo-label">A tab name that stays put</div>
         <div class="demo-row">
           <div class="tab-pill noisy">(14) New Alert! — Discord</div>
           <div class="arrow">RENAME →</div>
@@ -406,58 +385,6 @@ function renderHomePage() {
         </div>
       </div>
     </section>
-
-    <h2>Core Architecture</h2>
-    <section class="grid-2">
-      <article class="card">
-        <div class="card-num">[ 01 ]</div>
-        <h3>0ms Anti-Flicker</h3>
-        <p>Injects at <code>document_start</code> in the page's <code>MAIN</code> world to neutralize <code>document.title</code> and <code>&lt;title&gt;</code> setters before Chrome repaints.</p>
-      </article>
-      <article class="card">
-        <div class="card-num">[ 02 ]</div>
-        <h3>React &amp; SPA Ready</h3>
-        <p>Tracks <code>pushState</code>, <code>replaceState</code>, <code>popstate</code>, and <code>hashchange</code> navigation across modern single-page apps.</p>
-      </article>
-      <article class="card">
-        <div class="card-num">[ 03 ]</div>
-        <h3>Instant Pause &amp; Revert</h3>
-        <p>Toggle any rule off in the popup to immediately restore the website's real tab title without reloading the page.</p>
-      </article>
-      <article class="card">
-        <div class="card-num">[ 04 ]</div>
-        <h3>Per-Site Permissions</h3>
-        <p>Installs with zero access to your websites. Host permission is requested strictly for the individual domains you add.</p>
-      </article>
-    </section>
-
-    <h2>Supported URL Pattern Formats</h2>
-    <table>
-      <thead>
-        <tr>
-          <th>Pattern Example</th>
-          <th>What It Matches</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><code>discord.com</code></td>
-          <td>Entire domain and its subdomains (both HTTP and HTTPS).</td>
-        </tr>
-        <tr>
-          <td><code>*.atlassian.net</code></td>
-          <td>Wildcard subdomains under a shared base domain.</td>
-        </tr>
-        <tr>
-          <td><code>localhost:3000</code></td>
-          <td>Local development servers with an explicit port.</td>
-        </tr>
-        <tr>
-          <td><code>https://app.com/chat/*</code></td>
-          <td>Specific path prefixes and wildcard routes (longest matching rule wins).</td>
-        </tr>
-      </tbody>
-    </table>
   `;
 
   return renderLayout({
@@ -475,8 +402,8 @@ function renderHomePage() {
 function renderPrivacyPage() {
   const body = `
     <section class="hero">
-      <span class="eyebrow">[ PRIVACY POLICY &bull; EFFECTIVE ${esc(CONFIG.effectiveDate.toUpperCase())} ]</span>
       <h1>Privacy Policy</h1>
+      <p class="effective-date">Effective ${esc(CONFIG.effectiveDate)}</p>
       <p class="lead">${esc(CONFIG.brand)} is designed for strict local privacy. We do not collect, transmit, sell, or share any personal data or browsing history.</p>
     </section>
 
@@ -527,7 +454,6 @@ function renderPrivacyPage() {
 function renderSupportPage() {
   const body = `
     <section class="hero">
-      <span class="eyebrow">[ SUPPORT &amp; TROUBLESHOOTING ]</span>
       <h1>Support &amp; FAQ</h1>
       <p class="lead">Need help setting up URL rules or troubleshooting a specific website? Check the quick answers below or reach out directly.</p>
       <div class="cta-row" style="margin-bottom: 0;">
@@ -652,7 +578,6 @@ export default {
         activePath: "",
         body: `
           <section class="hero">
-            <span class="eyebrow">[ 404 NOT FOUND ]</span>
             <h1>Page Not Found</h1>
             <p class="lead">The requested path does not exist.</p>
             <a class="btn btn-primary" href="/">Return Overview</a>

@@ -6,10 +6,7 @@ EZ Tab Renamer lets you set a tab name for a website or a specific URL. The name
 
 ## Install
 
-1. Download the latest ZIP from [GitHub Releases](https://github.com/Evgenii-Zinner/ez-tab-renamer/releases).
-2. Unzip the download.
-3. In Chrome, open `chrome://extensions` and turn on **Developer mode**.
-4. Click **Load unpacked** and select the unzipped folder.
+Install [EZ Tab Renamer from the Chrome Web Store](https://chrome.google.com/webstore/detail/jmbppfodndghpmkeffgoljcngibpodkd).
 
 ## Rename a tab
 
@@ -22,11 +19,11 @@ The **Domain**, **Path**, and **Full URL** buttons can fill in the pattern from 
 
 ### Examples
 
-| Pattern | Applies to |
-| --- | --- |
-| `example.com` | The site and its subdomains |
-| `https://app.example.com/projects/*` | Pages in that part of the site |
-| `*` | All regular HTTP and HTTPS websites |
+| Pattern                              | Applies to                          |
+| ------------------------------------ | ----------------------------------- |
+| `example.com`                        | The site and its subdomains         |
+| `https://app.example.com/projects/*` | Pages in that part of the site      |
+| `*`                                  | All regular HTTP and HTTPS websites |
 
 ## Privacy
 
@@ -59,7 +56,9 @@ Your rules are saved on your device. The extension asks for access to a website 
 
 ## For contributors
 
-Install [Bun](https://bun.sh/), then run:
+To install a ZIP manually, download it from [GitHub Releases](https://github.com/Evgenii-Zinner/ez-tab-renamer/releases), unzip it, open `chrome://extensions`, turn on **Developer mode**, and click **Load unpacked**.
+
+To run the checks, install [Bun](https://bun.sh/) and run:
 
 ```sh
 bun install
