@@ -6,7 +6,7 @@ describe("worker.js", () => {
     for (const [path, expectedSnippet] of [
       ["/", "Rename Any Tab."],
       ["/privacy", "Privacy Policy"],
-      ["/privacy/", "Chrome Web Store Limited Use"],
+      ["/privacy/", "Store Data Use Disclosure"],
       ["/support", "Support &amp; FAQ"],
       ["/support.html", "How To Use"]
     ]) {
