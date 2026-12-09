@@ -2,7 +2,7 @@
   "name": "ez-tab-renamer",
   "version": "1.0.0",
   "private": true,
-  "description": "Zero-flicker Chrome extension to rename and lock tab titles by URL.",
+  "description": "Zero-flicker browser extension to rename and lock tab titles by URL.",
   "license": "MIT",
   "engines": {
     "node": ">=22.12.0"

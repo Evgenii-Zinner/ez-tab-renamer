@@ -1,6 +1,6 @@
 /**
  * @fileoverview Cloudflare Worker serving the EZ Tab Renamer website,
- * Chrome Web Store Privacy Policy (/privacy), and Support page (/support).
+ * extension Privacy Policy (/privacy), and Support page (/support).
  */
 
 const CONFIG = {
@@ -409,7 +409,7 @@ function renderPrivacyPage() {
 
     <div class="prose-card">
       <h3>1. Local On-Device Storage</h3>
-      <p>The URL patterns and custom tab titles you create are stored exclusively on your own device using Chrome's <code>chrome.storage.local</code> API.</p>
+      <p>The URL patterns and custom tab titles you create are stored exclusively on your own device using the browser's <code>storage.local</code> extension API.</p>
       <p>Your rules are never uploaded to any developer server, analytics endpoint, or cloud database.</p>
     </div>
 
@@ -417,7 +417,7 @@ function renderPrivacyPage() {
       <h3>2. Extension Permissions &amp; Why They Are Used</h3>
       <ul>
         <li><strong><code>activeTab</code>:</strong> Used only when you click the extension icon to read the active tab's URL and pre-fill quick rule suggestions in the popup.</li>
-        <li><strong><code>optional_host_permissions (*://*/*)</code>:</strong> Site access is never requested globally at install time. Chrome prompts for permission strictly for the specific domain you choose to add or enable.</li>
+        <li><strong><code>optional_host_permissions (*://*/*)</code>:</strong> Site access is never requested globally at install time. The browser prompts for permission strictly for the specific domain you choose to add or enable.</li>
         <li><strong><code>scripting</code>:</strong> Registers and runs the title-override script strictly on domains you have explicitly added and granted permission for. The script modifies only tab titles and never reads page content, forms, credentials, or cookies.</li>
         <li><strong><code>storage</code>:</strong> Saves your URL-to-title rules locally across browser restarts.</li>
       </ul>
@@ -429,8 +429,8 @@ function renderPrivacyPage() {
     </div>
 
     <div class="prose-card">
-      <h3>4. Chrome Web Store Limited Use Compliance</h3>
-      <p>The use and processing of information within ${esc(CONFIG.brand)} strictly adheres to the Chrome Web Store User Data Policy, including the Limited Use requirements. Browser data is processed solely on-device to deliver the single disclosed user-facing feature of renaming tab titles on user-selected websites, with zero third-party transfers, zero human access, zero advertising use, and zero data sales.</p>
+      <h3>4. Store Data Use Disclosure</h3>
+      <p>Browser data is processed solely on-device to deliver the disclosed feature of renaming tab titles on user-selected websites. It is not transmitted to third parties, accessed by a person, used for advertising, or sold.</p>
     </div>
 
     <div class="prose-card">
@@ -441,7 +441,7 @@ function renderPrivacyPage() {
 
   return renderLayout({
     title: `Privacy Policy — ${CONFIG.brand}`,
-    description: `Privacy Policy and Chrome Web Store Limited Use disclosure for ${CONFIG.brand}.`,
+    description: `Privacy policy and data use disclosure for ${CONFIG.brand}.`,
     activePath: "/privacy",
     body
   });
@@ -466,9 +466,9 @@ function renderSupportPage() {
       <h3>How To Use</h3>
       <ol>
         <li>Open the website whose tab title keeps changing.</li>
-        <li>Click the <strong>${esc(CONFIG.brand)}</strong> icon in Chrome's toolbar (it auto-fills the current domain).</li>
+        <li>Click the <strong>${esc(CONFIG.brand)}</strong> icon in your browser's toolbar (it auto-fills the current domain).</li>
         <li>Enter your desired <strong>Custom Tab Name</strong> and click <strong>Add Rule</strong>.</li>
-        <li>Approve Chrome's one-time site permission prompt for that domain. Your tab renames immediately.</li>
+        <li>Approve the one-time site permission prompt for that domain. Your tab renames immediately.</li>
       </ol>
     </div>
 
@@ -476,12 +476,12 @@ function renderSupportPage() {
 
     <div class="prose-card">
       <h3>Why did the popup close when I clicked "Add Rule" on a new site?</h3>
-      <p>Chrome automatically closes extension popups whenever the browser displays a native site-permission dialog. Once you click <strong>Allow</strong>, the background service worker finishes saving your rule and renames matching open tabs immediately.</p>
+      <p>Browsers automatically close extension popups when displaying a native site-permission dialog. Once you click <strong>Allow</strong>, the background service worker finishes saving your rule and renames matching open tabs immediately.</p>
     </div>
 
     <div class="prose-card">
-      <h3>Why can't I rename tabs on chrome:// or the Chrome Web Store?</h3>
-      <p>Chrome restricts all extensions from modifying browser-internal pages (<code>chrome://</code>, <code>edge://</code>, <code>about:</code>, or Chrome Web Store pages) for security.</p>
+      <h3>Why can't I rename tabs on browser settings or extension store pages?</h3>
+      <p>Browsers restrict extensions from modifying browser-internal pages (<code>chrome://</code>, <code>edge://</code>, <code>about:</code>) and extension store pages for security.</p>
     </div>
 
     <div class="prose-card">

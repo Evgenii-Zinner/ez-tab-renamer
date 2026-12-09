@@ -117,7 +117,7 @@ function requestAndSaveRule(nextRule, origins, onSuccess, onDenied) {
     });
   } catch {
     chrome.storage.local.remove(PENDING_KEY);
-    showError("Invalid URL pattern for Chrome site permissions.");
+    showError("Invalid URL pattern for browser site permissions.");
     onDenied();
   }
 }
